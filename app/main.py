@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app import emulator
 from app.db import create_tables
 from app.routes import queries, webhook
 
@@ -15,6 +16,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="CDMS", lifespan=lifespan)
 app.include_router(webhook.router)
 app.include_router(queries.router)
+app.include_router(emulator.router)
 
 
 @app.get("/health")
