@@ -15,5 +15,27 @@ services:
       timeout: 3s
       retries: 20
 
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://cdms:cdms@db:5432/cdms
+      SOURCE_BASE_URL: http://127.0.0.1:8000/emulator
+      POLLING_ENABLED: "true"
+      POLL_INTERVAL_SECONDS: "30"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
 volumes:
   postgres_data:
