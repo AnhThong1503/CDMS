@@ -1,0 +1,20 @@
+# Web framework and server
+fastapi==0.168.0
+starlette==1.10.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+
+# Database
+sqlmodel==0.0.50
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
+
+# Validation and settings
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# Jobs, files, HTTP client, fake data
+APScheduler==3.11.3
+openpyxl==3.1.5
+httpx==0.29.0
+Faker==40.69.0
